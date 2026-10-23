@@ -1,0 +1,210 @@
+PYTHON ITERATORS — NOTES
+========================
+
+1. ITERABLES
+------------
+
+An iterable is an object that can provide its items one at a time.
+Examples include:
+- Lists: [1, 2, 3, 4]
+- Tuples: (1, 2, 3, 4)
+- Strings: "Python"
+- Dictionaries
+- Sets
+- Files
+
+Example:
+numbers = [1, 2, 3, 4]
+
+A list is iterable because Python can go through its elements one by one.
+
+2. ITERATORS
+------------
+
+An iterator is an object that produces the next item from an iterable whenever
+next() is called.
+
+Create an iterator with iter():
+
+numbers = [1, 2, 3, 4]
+it = iter(numbers)
+
+print(next(it))  # 1
+print(next(it))  # 2
+print(next(it))  # 3
+print(next(it))  # 4
+
+After all items have been consumed, another next(it) raises StopIteration.
+
+3. iter() AND next()
+--------------------
+
+iter(iterable)
+- Takes an iterable and returns an iterator for it.
+
+next(iterator)
+- Returns the next available item from the iterator.
+- Remembers the iterator's current position.
+- Raises StopIteration when there are no more items.
+
+Example:
+items = ["a", "b", "c"]
+it = iter(items)
+
+print(next(it))  # a
+print(next(it))  # b
+print(next(it))  # c
+# next(it) now raises StopIteration
+
+4. HOW ITERATION WORKS
+----------------------
+
+The diagram in the lesson shows this flow:
+
+Iterable object
+      |
+      | iter(iterable)
+      v
+   Iterator
+      |
+      | next(iterator)
+      v
+  Next item
+
+Python repeatedly requests the next item until the iterator is exhausted.
+
+A for loop performs this process automatically:
+
+numbers = [1, 2, 3, 4]
+
+for number in numbers:
+    print(number)
+
+Conceptually, Python:
+1. Gets an iterator from numbers.
+2. Requests the next item.
+3. Executes the loop body with that item.
+4. Repeats until StopIteration indicates that there are no more items.
+
+You normally do not need to call iter() or next() manually in a for loop.
+
+5. ITERATORS AND FOR LOOPS
+--------------------------
+
+Example:
+numbers = [1, 2, 3, 4]
+
+for x in numbers:
+    print(x)
+
+Output:
+1
+2
+3
+4
+
+Equivalent concept using an iterator:
+
+numbers = [1, 2, 3, 4]
+it = iter(numbers)
+
+while True:
+    try:
+        x = next(it)
+        print(x)
+    except StopIteration:
+        break
+
+The for loop is simpler because Python handles iterator creation and exhaustion.
+
+6. ITERATORS AND COMPREHENSIONS
+-------------------------------
+
+A comprehension is a concise way to build a collection by iterating over an
+iterable.
+
+List comprehension:
+numbers = [1, 2, 3, 4]
+squares = [x * x for x in numbers]
+
+print(squares)  # [1, 4, 9, 16]
+
+A comprehension gets items from the iterable in sequence. It does not mean that
+the comprehension itself is an iterator; a list comprehension creates a list.
+
+Generator expression:
+squares = (x * x for x in [1, 2, 3, 4])
+
+This creates a generator, which is an iterator that produces values as requested.
+
+print(next(squares))  # 1
+print(next(squares))  # 4
+print(next(squares))  # 9
+print(next(squares))  # 16
+
+7. ITERABLE VS ITERATOR
+-----------------------
+
+Iterable:
+- Can provide an iterator.
+- Usually passed to iter().
+- Examples: list, tuple, string, file.
+
+Iterator:
+- Produces one item at a time.
+- Keeps track of its current position.
+- Works with next().
+- Once exhausted, it does not automatically restart.
+
+Example:
+numbers = [10, 20, 30]
+it = iter(numbers)
+
+print(next(it))  # 10
+print(next(it))  # 20
+
+# A new iterator starts from the beginning:
+it2 = iter(numbers)
+print(next(it2))  # 10
+
+8. A FILE IS ITERABLE
+---------------------
+
+Files can be iterated over line by line.
+
+with open("notes.txt", "r") as file:
+    for line in file:
+        print(line.strip())
+
+This is useful because a program can process a file one line at a time instead
+of reading the entire file into memory at once.
+
+9. THE OPTIONAL DEFAULT FOR next()
+----------------------------------
+
+next() can take a default value to return when the iterator is exhausted.
+
+numbers = iter([1, 2])
+
+print(next(numbers, "Done"))  # 1
+print(next(numbers, "Done"))  # 2
+print(next(numbers, "Done"))  # Done
+
+When a default is supplied, next() returns that default instead of raising
+StopIteration after exhaustion.
+
+10. KEY POINTS TO REMEMBER
+--------------------------
+
+1. An iterable is an object you can iterate over, such as a list or file.
+2. iter(iterable) creates or obtains an iterator.
+3. next(iterator) returns the next item and advances the iterator.
+4. Iterators remember their current position.
+5. When no items remain, next() raises StopIteration unless a default is given.
+6. A for loop handles iter(), next(), and StopIteration automatically.
+7. A list comprehension creates a list; a generator expression creates a generator.
+8. A generator is a kind of iterator.
+9. A new iterator over a list normally starts from the beginning.
+10. Iterating over a file is a memory-friendly way to process it line by line.
+
+END OF NOTES

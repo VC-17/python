@@ -1,0 +1,313 @@
+PYTHON BASICS — NOTES
+=====================
+
+1. PRINT()
+---------
+
+The print() function displays output.
+
+print(8 + 3)       # 11
+print("8" + "3")   # 83
+
+- Numbers are added.
+- Strings are concatenated (joined).
+
+2. TYPE()
+---------
+
+The type() function tells you the data type of a value.
+
+type(7)          # int
+type(5.5)        # float
+type("Vardaan")  # str
+type(True)       # bool
+
+Common data types:
+- int: integers, e.g. 10, -5
+- float: decimal numbers, e.g. 3.14
+- str: text, e.g. "Hello"
+- bool: True or False
+- list: mutable collection, e.g. [1, 2, 3]
+- tuple: immutable collection, e.g. (1, 2, 3)
+- set: collection of unique elements, e.g. {1, 2, 3}
+- dict: key-value pairs, e.g. {"age": 23}
+
+3. INPUT() AND TYPE CONVERSION
+------------------------------
+
+input() accepts input from the user. It always returns a string.
+
+num = input("Enter a number: ")
+print(type(num))   # str, even if the user enters 17
+
+Convert input when necessary:
+
+num = int(input("Enter a number: "))
+price = float(input("Enter price: "))
+
+Other conversions:
+int("10")       # 10
+float("5.5")    # 5.5
+str(25)         # "25"
+
+Note: int("5.5") raises ValueError. Use float("5.5") for decimal input.
+
+4. CHANGING DATA TYPES
+----------------------
+
+num = 5
+print(float(num))  # 5.0
+
+To change the variable itself:
+num = float(num)
+print(type(num))   # float
+
+5. STRING REPETITION
+--------------------
+
+print("Hello" * 3)  # HelloHelloHello
+
+6. STRING SLICING
+-----------------
+
+Syntax:
+string[start:stop:step]
+
+- start: index to begin at (included)
+- stop: index to stop before (excluded)
+- step: number of positions to move; default is 1
+- Python uses zero-based indexing.
+
+name = "Vardaan"
+
+name[0:5]   # "Varda"
+name[0:]    # "Vardaan"
+name[:4]    # "Vard"
+name[2:5]   # "rda"
+name[-1]    # "n"
+name[::-1]  # "naadraV"
+
+The stop index is not included in a slice.
+
+7. COMMON STRING METHODS
+------------------------
+
+split() — converts a string into a list:
+"apple banana mango".split()
+# ['apple', 'banana', 'mango']
+
+join() — joins strings from an iterable:
+", ".join(["apple", "banana", "mango"])
+# "apple, banana, mango"
+
+strip() — removes whitespace from both ends:
+"  Hello  ".strip()  # "Hello"
+
+Other methods:
+"hello".upper()                # "HELLO"
+"hello world".capitalize()     # "Hello world"
+"hello world".replace("world", "Python")
+# "hello Python"
+
+8. PYTHON OBJECTS: VARIABLES AND REFERENCES
+-------------------------------------------
+
+A variable is a name bound to an object. The object has a value and a type.
+
+a = 3
+
+Conceptually:
+a ---> integer object 3
+
+Assignment binds a name to an object. Reassignment changes what the name refers to;
+it does not modify an immutable object.
+
+a = 5
+b = a
+a = 7
+
+print(a)  # 7
+print(b)  # 5
+
+Initially, a and b refer to the integer object 5. When a is assigned 7, a is
+rebound to 7; b still refers to 5.
+
+9. IMMUTABLE OBJECTS
+--------------------
+
+An immutable object cannot be changed after it is created.
+
+Common immutable types:
+- int
+- float
+- bool
+- str
+- tuple
+
+Example:
+name = "Vardaan"
+# name[0] = "K"  # TypeError: strings cannot be changed in place
+
+Create a new string instead:
+name = "K" + name[1:]  # "Kardaan"
+
+Immutability describes the object, not the variable. A variable can be reassigned
+to refer to a different object.
+
+10. MUTABLE OBJECTS
+-------------------
+
+A mutable object can be modified after it is created.
+
+Common mutable types:
+- list
+- dict
+- set
+
+Example:
+l1 = [1, 2, 3]
+l2 = l1
+l1.append(4)
+
+print(l1)  # [1, 2, 3, 4]
+print(l2)  # [1, 2, 3, 4]
+
+Both names refer to the same list object. This is called aliasing.
+
+Important difference — reassignment:
+l1 = [1, 2, 3]
+l2 = l1
+l1 = [7, 8, 9]
+
+print(l1)  # [7, 8, 9]
+print(l2)  # [1, 2, 3]
+
+The last assignment binds l1 to a different list. It does not change the original
+list referred to by l2.
+
+11. SAME VALUES VS SAME OBJECT
+------------------------------
+
+l1 = [1, 2, 3]
+l2 = [1, 2, 3]
+
+print(l1 == l2)  # True
+print(l1 is l2)  # False
+
+- == compares values for equality.
+- is checks whether two names refer to the same object.
+
+Two lists can contain equal values and still be different objects.
+
+12. COPYING LISTS
+-----------------
+
+Assignment does not create a list copy:
+l2 = l1
+
+These create a shallow copy of the outer list:
+l2 = l1[:]
+l2 = l1.copy()
+l2 = list(l1)
+
+Example:
+l1 = [1, 2, 3]
+l2 = l1.copy()
+l1.append(4)
+
+print(l1)  # [1, 2, 3, 4]
+print(l2)  # [1, 2, 3]
+
+A shallow copy creates a new outer list, but nested objects are still shared.
+
+Example:
+l1 = [[1, 2], [3, 4]]
+l2 = l1[:]
+l1[0].append(99)
+
+print(l1)  # [[1, 2, 99], [3, 4]]
+print(l2)  # [[1, 2, 99], [3, 4]]
+
+For an independent copy of nested mutable objects:
+import copy
+l2 = copy.deepcopy(l1)
+
+13. LISTS
+---------
+
+A list is an ordered, mutable collection. It can hold different data types.
+
+items = [10, "hello", 3.5, True]
+
+Common list methods:
+- append(x): add one item at the end
+- extend(iterable): add multiple items
+- pop(): remove and return the last item
+- pop(i): remove and return item at index i
+- remove(x): remove the first matching value x
+- insert(i, x): insert x at index i
+- sort(): sort the list in place
+- reverse(): reverse the list in place
+- clear(): remove all items
+
+Example:
+l = [1, 2, 3]
+l.append(4)    # [1, 2, 3, 4]
+l.pop()        # returns 4; list becomes [1, 2, 3]
+l.remove(2)    # [1, 3]
+l.insert(1, 9) # [1, 9, 3]
+
+Remember:
+- remove() takes a value.
+- pop() takes an index, or removes the last item if no index is given.
+
+14. DICTIONARIES
+----------------
+
+A dictionary stores key-value pairs and is mutable.
+
+student = {
+    "name": "Vardaan",
+    "age": 23,
+    "branch": "CSE-AI"
+}
+
+Access values:
+student["name"]       # "Vardaan"
+student.get("age")    # 23
+
+Difference:
+student.get("marks")  # None if key is missing
+student["marks"]      # raises KeyError if key is missing
+
+Add, update, and delete:
+student["marks"] = 85
+student["age"] = 24
+del student["branch"]
+
+Useful methods:
+- keys(): returns the dictionary's keys view
+- values(): returns the values view
+- items(): returns key-value pairs
+- pop(key): removes a key and returns its value
+- clear(): removes all entries
+
+A dictionary change is visible through every variable that refers to the same
+dictionary object.
+
+15. QUICK REVISION
+------------------
+
+1. input() returns str by default.
+2. Use int() or float() to convert numeric input.
+3. String slicing includes the start index and excludes the stop index.
+4. Mutable objects can be modified; immutable objects cannot.
+5. b = a creates another reference; it does not copy a list.
+6. Reassigning one variable does not reassign other variables.
+7. a.copy() and a[:] make shallow copies of a list.
+8. == compares values; is checks object identity.
+9. A shallow copy does not recursively copy nested mutable objects.
+10. Lists, dictionaries, and sets are mutable; int, float, bool, str, and tuple
+    are immutable (a tuple may contain mutable objects).
+
+END OF NOTES
