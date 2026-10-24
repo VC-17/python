@@ -1,0 +1,201 @@
+YOUTUBE MANAGER — CODE EXPLANATION
+===================================
+
+OVERVIEW
+--------
+This program is a simple command-line YouTube Manager. It lets the user:
+1. View all saved videos.
+2. Add a video.
+3. Update a video's name and duration.
+4. Delete a video.
+5. Exit the program.
+
+Video information is stored in a file named youtube.txt in JSON format, so the
+list can be loaded again the next time the program runs.
+
+1. import json
+--------------
+Imports Python's built-in json module. JSON is a text format commonly used to
+store structured data. This program uses it to read and write the video list.
+
+2. load_data()
+--------------
+Purpose:
+    Load previously saved videos from youtube.txt.
+
+How it works:
+- open('youtube.txt', 'r') opens the file in read mode.
+- json.load(file) reads the JSON content and converts it into a Python object.
+  In this program, the expected object is a list of dictionaries.
+- If the file does not exist, FileNotFoundError is caught and an empty list []
+  is returned. This allows the program to start even when no data has been saved.
+
+Example data in youtube.txt:
+[
+    {"name": "Python Tutorial", "time": "20 minutes"},
+    {"name": "Learn Git", "time": "15 minutes"}
+]
+
+Note:
+- The file must contain valid JSON. Invalid JSON will raise a JSONDecodeError,
+  which this function does not currently handle.
+
+3. save_data_helper(videos)
+---------------------------
+Purpose:
+    Save the current video list to youtube.txt.
+
+How it works:
+- open('youtube.txt', 'w') opens the file in write mode. It creates the file
+  if it does not exist and replaces its previous contents if it does.
+- json.dump(videos, file) converts the Python list into JSON and writes it
+  into the file.
+
+Why it matters:
+    Every add, update, or delete operation calls this function so changes are
+    saved and can be loaded the next time the program starts.
+
+4. list_all_videos(videos)
+--------------------------
+Purpose:
+    Display every video in the terminal.
+
+How it works:
+- print("*" * 69) prints a line of 69 asterisks.
+- enumerate(videos, start=1) provides both an index and a video for each item.
+  The displayed numbering starts at 1 instead of 0.
+- video['name'] gets the video's name.
+- video['time'] gets its duration.
+
+Example output:
+1. Python Tutorial, Duration: 20 minutes
+2. Learn Git, Duration: 15 minutes
+
+The list itself still uses zero-based indexing internally. Only the displayed
+numbers start at 1.
+
+5. add_video(videos)
+--------------------
+Purpose:
+    Add a new video to the list.
+
+How it works:
+- input() asks the user for the video name and duration.
+- videos.append({'name': name, 'time': time}) adds a dictionary to the list.
+- save_data_helper(videos) saves the updated list to youtube.txt.
+
+Each video is represented by a dictionary with two keys: 'name' and 'time'.
+
+6. update_video(videos)
+-----------------------
+Purpose:
+    Change the name and duration of an existing video.
+
+How it works:
+- list_all_videos(videos) displays the current videos and their numbers.
+- int(input(...)) asks the user for a video number and converts the input
+  from a string to an integer.
+- The condition 1 <= index <= len(videos) checks whether the selected number
+  is within the valid displayed range.
+- videos[index - 1] selects the correct list item because Python list indexes
+  begin at 0, while the displayed video numbers begin at 1.
+- The selected dictionary is replaced with a new dictionary containing the
+  updated name and duration.
+- save_data_helper(videos) saves the change.
+- If the number is outside the valid range, an error message is displayed.
+
+7. delete_video(videos)
+-----------------------
+Purpose:
+    Remove a video from the list.
+
+How it works:
+- list_all_videos(videos) displays the videos.
+- The user enters the number of the video to delete.
+- The condition 1 <= index <= len(videos) validates the number.
+- del videos[index - 1] removes the selected list item.
+- save_data_helper(videos) saves the updated list.
+- An invalid number produces an error message.
+
+8. main()
+----------
+Purpose:
+    Run the program's main menu and connect all the functions.
+
+How it works:
+- videos = load_data() loads saved videos once when the program starts.
+- while True creates a loop that keeps displaying the menu until the user exits.
+- input() reads the user's menu choice as a string.
+- match choice compares that string with the listed cases:
+    case '1': list all videos
+    case '2': add a video
+    case '3': update a video
+    case '4': delete a video
+    case '5': break out of the loop and exit
+    case _: handle any other choice
+- case _ is the default case, used when no other case matches.
+
+The match/case statement requires Python 3.10 or newer.
+
+9. if __name__ == "__main__"
+----------------------------
+This is a common Python entry-point check.
+
+- When this file is run directly, Python sets __name__ to "__main__", so
+  main() is called and the application starts.
+- When this file is imported into another Python file, main() is not
+  automatically called. The functions can still be imported and used.
+
+10. IMPORTANT PYTHON CONCEPTS USED
+----------------------------------
+- Functions: Reusable blocks of code, such as add_video() and load_data().
+- Lists: Store multiple video records in order.
+- Dictionaries: Store each video's fields, such as name and time.
+- File handling: open() reads from and writes to youtube.txt.
+- Exception handling: try/except handles a missing file.
+- JSON serialization: json.load() reads JSON into Python data; json.dump()
+  writes Python data as JSON.
+- User input: input() reads text entered by the user.
+- Type conversion: int() converts the selected video number to an integer.
+- Loops: while True keeps the menu running.
+- Conditional logic: if/else validates video numbers.
+- match/case: Selects an action based on the menu choice.
+- enumerate(): Iterates through items while also providing a counter.
+- List operations: append() adds an item; del removes an item.
+- Entry-point check: if __name__ == "__main__" controls direct execution.
+
+11. CURRENT LIMITATIONS / POSSIBLE IMPROVEMENTS
+-----------------------------------------------
+- If the user enters letters instead of a number when asked for a video number,
+  int() raises ValueError and the program stops. This could be handled with
+  try/except.
+- Invalid JSON in youtube.txt is not handled.
+- The program expects each video record to contain both 'name' and 'time'.
+- Video names and durations are stored as text; the program does not validate
+  their format.
+- The file is overwritten whenever data is saved, which is expected here
+  because the whole current list is written each time.
+
+PROGRAM FLOW SUMMARY
+-------------------
+Start program
+    |
+    v
+Load videos from youtube.txt (or use an empty list)
+    |
+    v
+Display menu repeatedly
+    |
+    +--> 1: List videos
+    +--> 2: Add video --> Save list
+    +--> 3: Update video --> Save list
+    +--> 4: Delete video --> Save list
+    +--> 5: Exit
+
+In short, this program is a basic CRUD application:
+- Create: add_video()
+- Read: list_all_videos() and load_data()
+- Update: update_video()
+- Delete: delete_video()
+
+The data is persisted in youtube.txt using JSON.
