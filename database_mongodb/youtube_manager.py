@@ -3,8 +3,9 @@ from bson import ObjectId
 # objectId is passed as string from the terminal but we need to convert it to bson type ObkectId
 # bcz mongodb stores id as objectid
 
-client = MongoClient("mongodb+srv://vardaanchitranshi2k3_db_user:v68Wi3ZkDl6MkUuW@cluster0.yj6nul1.mongodb.net/",
+client = MongoClient("mongodb+srv://<dbUsername>:<password>@cluster0.yj6nul1.mongodb.net/",
                      tlsAllowInvalidCertificates=True)
+# to use the code , just paste the link to the database above
 db = client["yt"]
 # name of the database is yt now 
 
